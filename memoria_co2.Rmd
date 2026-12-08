@@ -1,0 +1,47 @@
+---
+title: "memoria_co2.Rmd"
+author: "Claudia Frías Cabello"
+date: "2026-12-08"
+output: 
+  github_document:
+    html_preview: FALSE
+  
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE)
+```
+
+
+Evaluación de captación de CO2 en plantas.
+
+```{r librerias, include=FALSE}
+
+library(dplyr)
+library(ggplot2)
+
+```
+
+
+```{r }
+datos <- read.csv("datos_ensayo.csv")
+
+datos |> 
+  group_by(Type) |> 
+  summarise(promedio_uptake = mean(uptake)) |> 
+  knitr::kable(align = "c", caption = "Promedio de uptake")
+
+
+```
+
+```{r boxplot, include=TRUE}
+
+datos |> 
+  ggplot(aes(x = Type, y = uptake, colour = Type))+
+  geom_boxplot(show.legend = F, outliers = FALSE)+
+  geom_jitter(width = 0.4, alpha = 0.3, show.legend = F)+
+  labs(title = "Boxplot", x = "", y = "uptake")
+
+
+```
+
